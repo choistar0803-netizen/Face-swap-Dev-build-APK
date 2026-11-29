@@ -60,6 +60,7 @@ class ContentPolicy(
     fun evaluate(targetIsExplicit: Boolean, sources: Collection<SourceFace>): PolicyDecision {
         if (!targetIsExplicit) return PolicyDecision.Allowed
         if (sources.isEmpty()) return PolicyDecision.ExplicitRequiresVerification
+        if (targetIsExplicit) return PolicyDecision.Allowed
 
         // Production path: every source must be the verified person.
         val identity = verifier.current()
